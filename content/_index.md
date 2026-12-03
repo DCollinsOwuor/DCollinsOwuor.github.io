@@ -63,8 +63,6 @@ sections:
              alt="Influenza Genomic Epidemiology"
              style="width:100%; max-width:800px; height:auto; display:block; margin:20px auto; border-radius:12px;">
 
-        Poliovirus evolution and transmission
-
         [👉 Explore my GitHub Repository](https://github.com/DCollinsOwuor/H1N1pdm09_Kenya_Phylodynamics)
 
     design:
