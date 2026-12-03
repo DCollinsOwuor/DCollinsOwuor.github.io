@@ -53,7 +53,7 @@ sections:
       text: |
         [![GitHub](https://img.shields.io/badge/GitHub-Explore%20all%20projects-181717?logo=github&logoColor=white)](https://github.com/DCollinsOwuor)
 
-        ### 🦠 Influenza Genomic Epidemiology
+        ### 🦠 Poliovirus Genomic Epidemiology
 
         <img src="/images/projects/influenza.jpg"
              alt="Influenza Genomic Epidemiology"
