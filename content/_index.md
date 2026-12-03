@@ -37,7 +37,7 @@ sections:
         [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--7830--5475-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-7830-5475)
 
         <img src="/images/projects/ORCID.png"
-             alt="Influenza Genomic Epidemiology"
+             alt="ORCID"
              style="width:100%; max-width:800px; height:auto; display:block; margin:20px auto; border-radius:12px;">
 
         [👉 Explore my ORCID profile](https://orcid.org/0000-0002-7830-5475)
