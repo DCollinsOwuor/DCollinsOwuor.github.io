@@ -36,7 +36,7 @@ sections:
       text: |
         [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--7830--5475-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-7830-5475)
 
-        [View my ORCID profile](https://orcid.org/0000-0002-7830-5475)
+        [👉 Explore my ORCID profile](https://orcid.org/0000-0002-7830-5475)
       filters:
         folders:
           - publication
@@ -61,7 +61,7 @@ sections:
 
         Human influenza virus evolution and transmission
 
-        [👉 Explore GitHub Repository](https://github.com/DCollinsOwuor/H1N1pdm09_Kenya_Phylodynamics)
+        [👉 Explore my GitHub Repository](https://github.com/DCollinsOwuor/H1N1pdm09_Kenya_Phylodynamics)
 
     design:
       columns: 1
