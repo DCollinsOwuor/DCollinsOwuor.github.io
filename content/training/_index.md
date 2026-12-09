@@ -15,9 +15,7 @@ date: "2026-11-24"
 
 ### African Network for Influenza Surveillance and Epidemiology (ANISE) Mini-School and 8th Conference 
 **🇺🇸 International Society for Respiratory Viruses (ISRV)**
- <img src="/images/projects/ISRV.jpg"
-             alt="Influenza Genomic Epidemiology"
-             style="width:100%; max-width:800px; height:auto; display:block; margin:20px auto; border-radius:12px;">
+
 📅 23–25 September 2026 | Dakar, Senegal
 
 ### Options XIII for the Control of Influenza
