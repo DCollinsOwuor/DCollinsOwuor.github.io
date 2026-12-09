@@ -2,9 +2,16 @@
 ---
 title: ""
 date: "2026-11-24"
----
+--- 
 
-## 🎓 Training & Conferences
+## 🎓 Conferences, Seminars & Training
+
+## 🏛️ Seminars
+
+### National Environmental Surveillance Review Meeting
+**🇰🇪 Kenya National Public Health Institute**
+
+📅 7-9 December 2026 | Nairobi, Kenya
 
 ## 🌍 Scientific Conferences
 
