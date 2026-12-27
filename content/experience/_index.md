@@ -32,7 +32,7 @@ Senior Research Scientist, Centre for Virus Research (Non-tenure Research Track)
 ### 🌍 World Health Organization - Regional Office for Africa
 Virology and Bioinformatics Consultant – Global Polio Eradication Initiative,  Brazzaville, Republic of the Congo
 
-📅 May 2024 – Present
+📅 May 2024 – December 2025
 
 ### 🧪 KEMRI-Wellcome Trust Research Programme
 Postdoctoral Scientist – Bioscience Department, Kilifi, Kenya
