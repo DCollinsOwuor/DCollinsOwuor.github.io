@@ -9,14 +9,14 @@ date: "2026-11-24"
 ## 🏛️ Stakeholder Seminars
 
 ### National Environmental Surveillance Review Meeting
-**🇰🇪 Kenya National Public Health Institute**
+**🇰🇪🇺🇸 Kenya National Public Health Institute and FHI360**
 
 📅 7-9 December 2026 | Nairobi, Kenya
 
-### National Environmental Surveillance Review Meeting
-**🇰🇪 Kenya National Public Health Institute**
+### County Integrated Vaccine Preventable Diseases (VPD) Surveillance Review Meeting
+**🇰🇪🇺🇸 Kenya National Public Health Institute and FHI360**
 
-📅 7-9 December 2026 | Nairobi, Kenya
+📅 9-11 November 2026 | Nairobi, Kenya
 
 ## 🌍 Scientific Conferences
 
