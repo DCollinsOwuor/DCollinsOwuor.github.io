@@ -20,6 +20,11 @@ date: "2026-11-24"
 
 ## 🌍 Scientific Conferences
 
+### 5th International Conference on Public Health in Africa
+**🇪🇹 African Union and Africa Centers for Disease Control**
+
+📅 23-17 November 2026 | Addis Ababa, Ethiopia
+
 ### Virus Genomics, Evolution & Bioinformatics Conference
 **🇬🇧 Wellcome Sanger Institute Scientific Training & Events**
 
