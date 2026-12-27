@@ -6,7 +6,12 @@ date: "2026-11-24"
 
 ## 🎓 Conferences, Seminars & Training
 
-## 🏛️ Seminars
+## 🏛️ Stakeholder Seminars
+
+### National Environmental Surveillance Review Meeting
+**🇰🇪 Kenya National Public Health Institute**
+
+📅 7-9 December 2026 | Nairobi, Kenya
 
 ### National Environmental Surveillance Review Meeting
 **🇰🇪 Kenya National Public Health Institute**
