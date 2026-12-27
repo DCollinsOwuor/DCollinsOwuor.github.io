@@ -6,14 +6,14 @@ date: "2026-11-24"
 
 ## 🌐 Professional Experience
 
-### 🧬 FHI360 
-STrengthening Infectious Disease Detection Systems (STRIDES) consultancies
+### 🌍 FHI360 
+STRengthening Infectious Disease Detection Systems (STRIDES) consultancies
 
 📅 October 2026 – Present
 
 📝 Designing assessment tools and guide for key informant interviews and facility assessments, e.g. Kenya counties environmental surveillance sites direct detection of poliovirus feasibility assessment – Oct-Nov 2026
 
-📊 Conducting data analyses, and recommendations development for the environmental surveillance sites direct detection of poliovirus feasibility assessment – Nov-Dec 2026
+📊 Conducting data analyses and recommendations development for the Kenya counties environmental surveillance sites direct detection of poliovirus feasibility assessment – Nov-Dec 2026
 
 📋 Assessment reporting to national and county stakeholders and county dissemination plan – Jan 2027 
 
