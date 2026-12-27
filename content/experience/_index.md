@@ -62,4 +62,4 @@ Assistant Research Officer – Centre for Biotechnology Research and Development
 ### 🔬 Kenya Medical Research Institute
 Research Intern – Centre for Biotechnology Research and Development, Nairobi, Kenya
 
-📅 May 2010 – March 2010
+📅 January 2010 – March 2010
