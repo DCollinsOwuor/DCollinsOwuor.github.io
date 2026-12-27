@@ -13,7 +13,7 @@ date: "2026-11-24"
 
 📅 7-9 December 2026 | Nairobi, Kenya
 
-### County Integrated Vaccine Preventable Diseases (VPD) Surveillance Review Meeting
+### County Integrated Vaccine Preventable Diseases Surveillance Review Meeting
 **🇰🇪🇺🇸 Kenya National Public Health Institute and FHI360**
 
 📅 9-11 November 2026 | Nairobi, Kenya
