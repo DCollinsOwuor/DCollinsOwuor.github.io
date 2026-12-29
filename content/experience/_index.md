@@ -25,7 +25,7 @@ Technical Lead – Tier 1 Partner, Kenya Medical Research Institute
 🌐 [Global Pathogen Analysis Platform - Artificial Intelligence platform](https://www.gpap.global/)
 
 ### 🔬 Kenya Medical Research Institute 
-Senior Research Scientist, Centre for Virus Research, Global Polio Laboratory Network (Non-tenure Research Track), Nairobi, Kenya
+Senior Research Scientist, Centre for Virus Research (Non-tenured Research Track), Nairobi, Kenya
 
 📅 May 2026 – Present
 
@@ -44,7 +44,7 @@ Postdoctoral Scientist – National Center for Immunization and Respiratory Dise
 
 📅 March 2021 – September 2022
 
-### 🧫 Centers for Disease Control and Prevention - Kenya Country Office 
+### 🦠 Centers for Disease Control and Prevention - Kenya Country Office 
 Research Officer – Diagnostics and Laboratory Systems Programme, Nairobi, Kenya
 
 📅 January 2013 – September 2016
