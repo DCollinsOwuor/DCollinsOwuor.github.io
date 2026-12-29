@@ -1,0 +1,95 @@
+<div id="gemini-chat" class="gemini-chat">
+  <button id="gemini-chat-toggle" type="button">
+    Ask my Research Assistant
+  </button>
+
+  <div id="gemini-chat-panel" hidden>
+    <div class="gemini-chat-header">
+      <strong>Research Assistant</strong>
+      <button id="gemini-chat-close" type="button" aria-label="Close">×</button>
+    </div>
+
+    <div id="gemini-chat-messages" aria-live="polite">
+      <p>Hello! Ask me about genomic epidemiology, pathogen genomics,
+      bioinformatics, wastewater surveillance, or public health research.</p>
+    </div>
+
+    <form id="gemini-chat-form">
+      <input
+        id="gemini-chat-input"
+        type="text"
+        placeholder="Type your question..."
+        required
+      >
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  const endpoint = {{ site.Params.gemini_worker_url | jsonify | safeJS }};
+
+  const toggle = document.getElementById("gemini-chat-toggle");
+  const panel = document.getElementById("gemini-chat-panel");
+  const close = document.getElementById("gemini-chat-close");
+  const form = document.getElementById("gemini-chat-form");
+  const input = document.getElementById("gemini-chat-input");
+  const messages = document.getElementById("gemini-chat-messages");
+
+  if (!toggle || !panel || !form || !endpoint) return;
+
+  toggle.addEventListener("click", () => panel.hidden = false);
+  close.addEventListener("click", () => panel.hidden = true);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const question = input.value.trim();
+    if (!question) return;
+
+    messages.insertAdjacentHTML(
+      "beforeend",
+      `<p><strong>You:</strong> ${escapeHTML(question)}</p>`
+    );
+
+    input.value = "";
+
+    const waiting = document.createElement("p");
+    waiting.textContent = "Research Assistant is thinking...";
+    messages.appendChild(waiting);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      waiting.textContent =
+        data.reply || data.response || data.text ||
+        "The assistant returned no readable response.";
+
+    } catch (error) {
+      waiting.textContent =
+        "Sorry, I could not connect to the research assistant.";
+      console.error(error);
+    }
+  });
+
+  function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+})();
+</script>

@@ -1,0 +1,56 @@
+.gemini-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+#gemini-chat-toggle {
+  border: 0;
+  border-radius: 28px;
+  padding: 13px 20px;
+  background: #1769aa;
+  color: white;
+  cursor: pointer;
+}
+
+#gemini-chat-panel {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  height: 430px;
+  max-height: 70vh;
+  margin-bottom: 12px;
+  background: white;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px #0002;
+  overflow: hidden;
+}
+
+.gemini-chat-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px;
+  background: #1769aa;
+  color: white;
+}
+
+#gemini-chat-messages {
+  height: calc(100% - 115px);
+  padding: 12px;
+  overflow-y: auto;
+}
+
+#gemini-chat-form {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+}
+
+#gemini-chat-input {
+  min-width: 0;
+  flex: 1;
+  padding: 9px;
+}
