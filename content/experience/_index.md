@@ -1,7 +1,7 @@
 
 ---
 title: ""
-date: "2026-11-24"
+date: "2026-12-29"
 ---
 
 ## 🌐 Professional Experience
@@ -11,21 +11,21 @@ STRengthening Infectious Disease Detection Systems (STRIDES) consultancies
 
 📅 October 2026 – Present
 
-📝 Designing assessment tools and guide for key informant interviews and facility assessments, e.g. Kenya counties environmental surveillance sites direct detection of poliovirus feasibility assessment – Oct-Nov 2026
+📝 Oct – Nov 2026: Designing and administration of assessment tools for key informant interviews and facility assessments e.g. Kenya Counties Environmental Surveillance Direct Detection Assessment https://forms.gle/dzsNv4P4GNXGDsfMA
 
-📊 Conducting data analyses and recommendations development for the Kenya counties environmental surveillance sites direct detection of poliovirus feasibility assessment – Nov-Dec 2026
+📊 Nov – Dec 2026: Data analyses and recommendations for Kenya Environmental Surveillance Direct Detection Feasibility Assessment tool 
 
-📋 Assessment reporting to national and county stakeholders and county dissemination plan – Jan 2027 
+📋 Jan 2027: Site visits to validate assessment findings at representative Environmental Surveillance sites in Kenyan counties7 
 
 ### 🧬 Global Pathogen Analysis Platform
 Technical Lead – Tier 1 Partner, Kenya Medical Research Institute
 
 📅 September 2026 – Present
 
-🌐 [Global Pathogen Analysis Platform](https://www.gpap.global/)
+🌐 [Global Pathogen Analysis Platform - Artificial Intelligence platform](https://www.gpap.global/)
 
 ### 🔬 Kenya Medical Research Institute 
-Senior Research Scientist, Centre for Virus Research (Non-tenure Research Track), Nairobi, Kenya
+Senior Research Scientist, Centre for Virus Research, Global Polio Laboratory Network (Non-tenure Research Track), Nairobi, Kenya
 
 📅 May 2026 – Present
 
