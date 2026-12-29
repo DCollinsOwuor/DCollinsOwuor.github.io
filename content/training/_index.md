@@ -9,12 +9,12 @@ date: "2026-11-24"
 ## 🏛️ Stakeholder Seminars
 
 ### National Environmental Surveillance Review Meeting
-**🇰🇪🇺🇸 Kenya National Public Health Institute and FHI360**
+**🇰🇪🇺🇸 Ministry of Health - Kenya National Public Health Institute and FHI360**
 
 📅 7-9 December 2026 | Nairobi, Kenya
 
 ### County Integrated Vaccine Preventable Diseases Surveillance Review Meeting
-**🇰🇪🇺🇸 Kenya National Public Health Institute and FHI360**
+**🇰🇪🇺🇸 Ministry of Health - Kenya National Public Health Institute and FHI360**
 
 📅 9-11 November 2026 | Nairobi, Kenya
 
@@ -110,7 +110,7 @@ date: "2026-11-24"
 ## 🧪 Laboratory Quality Management System (QMS)
 
 ### Laboratory QMS: ISO 15189:2022 Implementers' Training
-**🇰🇪 FHI 360 – Strengthening Infectious Disease Detection Systems (STRIDES)**
+**🇰🇪 FHI 360 – STRengthening Infectious Disease Detection Systems (STRIDES)**
 
 📅 August 2026 | Implementation of ISO 15189:2022 lab QMS 
 
