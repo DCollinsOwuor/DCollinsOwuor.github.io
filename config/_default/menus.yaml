@@ -28,5 +28,5 @@ main:
     weight: 70
 
   - name: "Ask AI"
-    url: "javascript:toggleFloatingChat()"
+    url: "/#ask-ai"
     weight: 80
