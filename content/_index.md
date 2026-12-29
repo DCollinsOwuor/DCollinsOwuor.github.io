@@ -72,7 +72,7 @@ sections:
   - block: gemini-chat
     id: ask-ai
     content:
-      title: "🔬 Ask My AI Research Assistant"
+      title: "✨🔬 Ask My AI Research Assistant"
       subtitle: Query my research, publications, experience, grants, and volunteering
       placeholder: Ask about research, publications, experience, grants, and volunteering...
    
