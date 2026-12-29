@@ -117,7 +117,7 @@ date: "2026-11-24"
 ### Laboratory QMS: ISO 15189:2022 Implementers' Training
 **🇰🇪 FHI 360 – STRengthening Infectious Disease Detection Systems (STRIDES)**
 
-📅 August 2026 | Nairobi, Kenya
+📅 3-7 August 2026 | Nairobi, Kenya
 
 ### Laboratory QMS Certificate Programme
 **🇺🇸 Clinical and Laboratory Standards Institute (CLSI)**
