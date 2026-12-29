@@ -53,7 +53,7 @@ sections:
   - block: markdown
     id: github-projects
     content:
-      title: "🥼 Featured Research Projects 🔬"
+      title: "🥼 Featured Research Projects"
       text: |
         [![GitHub](https://img.shields.io/badge/GitHub-Explore%20all%20projects-181717?logo=github&logoColor=white)](https://github.com/DCollinsOwuor)
 
