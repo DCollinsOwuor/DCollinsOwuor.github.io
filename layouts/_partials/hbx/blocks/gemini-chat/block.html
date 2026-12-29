@@ -1,46 +1,129 @@
-<div id="gemini-chat" class="gemini-chat">
-  <button id="gemini-chat-toggle" type="button">
-    Ask my Research Assistant
+
+{{/* Floating Gemini AI Research Assistant */}}
+
+{{ $block := .wcBlock }}
+{{ $author := index (where (where site.Pages "Section" "authors") "Params.superuser" true) 0 }}
+{{ $allPages := where site.RegularPages "Kind" "page" }}
+
+{{ $expBlocks := slice }}
+{{ range site.Pages }}
+  {{ range .Params.sections }}
+    {{ if eq .block "resume-experience" }}
+      {{ $expBlocks = $expBlocks | append .content }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $endpoint := site.Params.gemini_worker_url }}
+
+<div id="gemini-chat" class="gemini-chat fixed bottom-6 right-6 z-50">
+
+  <button
+    id="gemini-chat-toggle"
+    type="button"
+    class="rounded-full bg-primary px-5 py-3 font-semibold text-white shadow-lg">
+    🧬 Ask My Research Assistant
   </button>
 
-  <div id="gemini-chat-panel" hidden>
-    <div class="gemini-chat-header">
-      <strong>Research Assistant</strong>
-      <button id="gemini-chat-close" type="button" aria-label="Close">×</button>
+  <div
+    id="gemini-chat-panel"
+    hidden
+    class="absolute bottom-16 right-0 flex w-[min(90vw,420px)] flex-col overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-2xl">
+
+    <div class="flex items-center justify-between bg-primary p-4 text-white">
+      <div>
+        <strong>Research Assistant</strong>
+        <div class="text-xs opacity-80">Genomic Epidemiology & Public Health</div>
+      </div>
+      <button id="gemini-chat-close" type="button" aria-label="Close chat">×</button>
     </div>
 
-    <div id="gemini-chat-messages" aria-live="polite">
-      <p>Hello! Ask me about genomic epidemiology, pathogen genomics,
-      bioinformatics, wastewater surveillance, or public health research.</p>
+    <div
+      id="gemini-chat-messages"
+      class="max-h-96 min-h-64 space-y-3 overflow-y-auto p-4 text-sm"
+      aria-live="polite">
+      <div class="rounded-lg bg-base-200 p-3">
+        🧬 Hello! I can answer questions about Dr. David Collins Owuor's
+        research, publications, professional experience, training,
+        awards, and work in genomic epidemiology.
+      </div>
     </div>
 
-    <form id="gemini-chat-form">
+    <form id="gemini-chat-form" class="flex gap-2 border-t border-base-300 p-3">
       <input
         id="gemini-chat-input"
         type="text"
-        placeholder="Type your question..."
-        required
-      >
-      <button type="submit">Send</button>
+        class="input input-bordered min-w-0 flex-1 text-sm"
+        placeholder="Ask about my research or experience..."
+        required>
+      <button type="submit" class="btn btn-primary">Send</button>
     </form>
   </div>
 </div>
 
+<script id="academic-context" type="application/json">
+{
+  "name": {{ if $author }}{{ $author.Title | jsonify }}{{ else }}"David Collins Owuor, PhD"{{ end }},
+  "role": {{ if $author }}{{ $author.Params.role | jsonify }}{{ else }}null{{ end }},
+  "organizations": {{ if $author }}{{ $author.Params.organizations | jsonify }}{{ else }}null{{ end }},
+  "bio": {{ if $author }}{{ $author.Plain | jsonify }}{{ else }}null{{ end }},
+  "education": {{ if $author }}{{ $author.Params.education | default slice | jsonify }}{{ else }}[]{{ end }},
+  "interests": {{ if $author }}{{ $author.Params.interests | default slice | jsonify }}{{ else }}[]{{ end }},
+  "work": {{ if $author }}{{ $author.Params.work | default slice | jsonify }}{{ else }}[]{{ end }},
+  "volunteering": {{ if $author }}{{ $author.Params.volunteering | default slice | jsonify }}{{ else }}[]{{ end }},
+  "skills": {{ if $author }}{{ $author.Params.skills | default slice | jsonify }}{{ else }}[]{{ end }},
+  "experience_sections": {{ $expBlocks | jsonify }},
+  "website_content": [
+    {{ range $i, $p := $allPages }}
+      {{ if $i }},{{ end }}
+      {
+        "section": {{ $p.Section | jsonify }},
+        "title": {{ $p.Title | jsonify }},
+        "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+        "summary": {{ $p.Params.abstract | default $p.Params.summary | default $p.Summary | jsonify }},
+        "content": {{ $p.Plain | truncate 2500 | jsonify }},
+        "url": {{ $p.RelPermalink | jsonify }}
+      }
+    {{ end }}
+  ]
+}
+</script>
+
 <script>
 (() => {
-  const endpoint = {{ site.Params.gemini_worker_url | jsonify | safeJS }};
-
+  const endpoint = {{ $endpoint | jsonify | safeJS }};
   const toggle = document.getElementById("gemini-chat-toggle");
   const panel = document.getElementById("gemini-chat-panel");
   const close = document.getElementById("gemini-chat-close");
   const form = document.getElementById("gemini-chat-form");
   const input = document.getElementById("gemini-chat-input");
   const messages = document.getElementById("gemini-chat-messages");
+  const contextElement = document.getElementById("academic-context");
 
-  if (!toggle || !panel || !form || !endpoint) return;
+  if (!toggle || !panel || !close || !form || !input || !messages || !endpoint) {
+    console.error("Research Assistant: required elements or Worker URL missing.");
+    return;
+  }
 
-  toggle.addEventListener("click", () => panel.hidden = false);
-  close.addEventListener("click", () => panel.hidden = true);
+  const academicContext = contextElement.textContent;
+
+  toggle.addEventListener("click", () => {
+    panel.hidden = false;
+    input.focus();
+  });
+
+  close.addEventListener("click", () => {
+    panel.hidden = true;
+  });
+
+  function addMessage(text, className) {
+    const message = document.createElement("div");
+    message.className = className;
+    message.textContent = text;
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+    return message;
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -48,48 +131,59 @@
     const question = input.value.trim();
     if (!question) return;
 
-    messages.insertAdjacentHTML(
-      "beforeend",
-      `<p><strong>You:</strong> ${escapeHTML(question)}</p>`
+    addMessage("You: " + question, "rounded-lg bg-primary/10 p-3");
+    input.value = "";
+    input.disabled = true;
+
+    const waiting = addMessage(
+      "Research Assistant is thinking...",
+      "rounded-lg bg-base-200 p-3 italic"
     );
 
-    input.value = "";
+    const prompt = `
+You are the AI research assistant on Dr. David Collins Owuor's academic website.
 
-    const waiting = document.createElement("p");
-    waiting.textContent = "Research Assistant is thinking...";
-    messages.appendChild(waiting);
+Answer visitors' questions accurately, professionally and concisely.
+Use the supplied website and CV information as your primary source.
+Focus on genomic epidemiology, pathogen genomics, bioinformatics,
+infectious disease surveillance, wastewater surveillance, public health,
+publications, professional experience, education and training.
+
+Do not invent publications, qualifications, achievements or employment.
+If the information is not available, say so clearly.
+Distinguish documented facts from general scientific explanations.
+
+ACADEMIC WEBSITE CONTEXT:
+${academicContext}
+
+VISITOR QUESTION:
+${question}
+`;
 
     try {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: question })
+        body: JSON.stringify({ prompt })
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        throw new Error(data.error || `HTTP ${response.status}`);
       }
 
-      const data = await response.json();
-      waiting.textContent =
-        data.reply || data.response || data.text ||
-        "The assistant returned no readable response.";
+      waiting.textContent = data.reply || "No readable response was returned.";
 
     } catch (error) {
+      console.error("Research Assistant error:", error);
       waiting.textContent =
-        "Sorry, I could not connect to the research assistant.";
-      console.error(error);
+        "Sorry, I could not connect to the research assistant. Please try again.";
+    } finally {
+      input.disabled = false;
+      input.focus();
+      messages.scrollTop = messages.scrollHeight;
     }
   });
-
-  function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
 })();
 </script>
