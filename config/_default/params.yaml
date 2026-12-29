@@ -286,4 +286,5 @@ hugoblox:
     # Affiliate referral code for rewards program
     # Join affiliate program: https://hugoblox.com/affiliates
     affiliate_code: ""
-  gemini_worker_url: "https://floral-art-7c9dgemini-proxy.collinsdowuor.workers.dev/"
+
+gemini_worker_url: "https://floral-art-7c9dgemini-proxy.collinsdowuor.workers.dev"
