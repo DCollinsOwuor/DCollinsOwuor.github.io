@@ -75,7 +75,7 @@ class="btn btn-primary rounded-full shadow-lg flex items-center gap-2 px-4 py-3 
 </button>
 </div>
 
-<!-- Site-wide JSON Context (Nil-Safe) -->
+<!-- Site-wide JSON Context -->
 <script id="global-academic-context" type="application/json">
 {
 "name": {{ with $author }}{{ .Title | jsonify }}{{ else }}"David Collins Owuor, PhD"{{ end }},
