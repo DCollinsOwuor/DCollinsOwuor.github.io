@@ -55,7 +55,7 @@ date: "2026-11-24"
 ### Next Generation Sequencing and Sequencing Data Analysis
 **🇺🇸 Oxford Nanopore Technologies**
 
-📅 Jul 2021 | Georgia, United States
+📅 July 2021 | Georgia, United States
 
 ### 24th International Bioinformatics Workshop
 **🇭🇰 Virus Evolution and Molecular Epidemiology Workshop**
@@ -105,16 +105,21 @@ date: "2026-11-24"
 ### Bioinformatics Approaches for Next Generation Sequencing
 **🇰🇪 International Centre of Insect Physiology and Ecology**
 
-📅 Nov 2014 | Nairobi, Kenya
+📅 November 2014 | Nairobi, Kenya
 
 ## 🧪 Laboratory Quality Management System (QMS)
+
+### KEMRI Center for Virus Research Quality Control and Method Validation Training
+**🇺🇸 Association of Public Health Laboratories (APHL), Kenya Country Office**
+
+📅 24-28 August 2026 | Nairobi, Kenya
 
 ### Laboratory QMS: ISO 15189:2022 Implementers' Training
 **🇰🇪 FHI 360 – STRengthening Infectious Disease Detection Systems (STRIDES)**
 
-📅 August 2026 | Implementation of ISO 15189:2022 lab QMS 
+📅 August 2026 | Nairobi, Kenya
 
 ### Laboratory QMS Certificate Programme
 **🇺🇸 Clinical and Laboratory Standards Institute (CLSI)**
 
-📅 May–August 2022 | Certificate in lab QMS
+📅 May–August 2022 | Georgia, United States
