@@ -1,12 +1,15 @@
 {{/* Global Floating Bottom-Right Gemini AI Assistant */}}
-{{ $author := index (where (where site.Pages "Section" "authors") "Params.superuser" true) 0 }}
+{{ $authors := where (where site.Pages "Section" "authors") "Params.superuser" true }}
+{{ $author := index $authors 0 }}
 {{ $allPages := where site.RegularPages "Kind" "page" }}
 
 {{ $expBlocks := slice }}
 {{ range site.Pages }}
-{{ range .Params.sections }}
+{{ with .Params.sections }}
+{{ range . }}
 {{ if eq .block "resume-experience" }}
 {{ $expBlocks = $expBlocks | append .content }}
+{{ end }}
 {{ end }}
 {{ end }}
 {{ end }}
@@ -72,18 +75,18 @@ class="btn btn-primary rounded-full shadow-lg flex items-center gap-2 px-4 py-3 
 </button>
 </div>
 
-<!-- Site-wide JSON Context (reuses existing context if homepage block is present) -->
+<!-- Site-wide JSON Context (Nil-Safe) -->
 <script id="global-academic-context" type="application/json">
 {
-"name": {{ $author.Title | default "David Collins Owuor, PhD" | jsonify }},
-"role": {{ $author.Params.role | jsonify }},
-"organizations": {{ $author.Params.organizations | jsonify }},
-"bio": {{ $author.Plain | jsonify }},
-"education": {{ $author.Params.education | default slice | jsonify }},
-"interests": {{ $author.Params.interests | default slice | jsonify }},
-"work": {{ $author.Params.work | default slice | jsonify }},
-"volunteering": {{ $author.Params.volunteering | default slice | jsonify }},
-"skills": {{ $author.Params.skills | default slice | jsonify }},
+"name": {{ with $author }}{{ .Title | jsonify }}{{ else }}"David Collins Owuor, PhD"{{ end }},
+"role": {{ with $author }}{{ .Params.role | jsonify }}{{ else }}""{{ end }},
+"organizations": {{ with $author }}{{ .Params.organizations | default slice | jsonify }}{{ else }}[]{{ end }},
+"bio": {{ with $author }}{{ .Plain | jsonify }}{{ else }}""{{ end }},
+"education": {{ with $author }}{{ .Params.education | default slice | jsonify }}{{ else }}[]{{ end }},
+"interests": {{ with $author }}{{ .Params.interests | default slice | jsonify }}{{ else }}[]{{ end }},
+"work": {{ with $author }}{{ .Params.work | default slice | jsonify }}{{ else }}[]{{ end }},
+"volunteering": {{ with $author }}{{ .Params.volunteering | default slice | jsonify }}{{ else }}[]{{ end }},
+"skills": {{ with $author }}{{ .Params.skills | default slice | jsonify }}{{ else }}[]{{ end }},
 "experience_and_volunteering_sections": {{ $expBlocks | jsonify }},
 "site_pages_and_sections": [
 {{ range $i, $p := $allPages }}
@@ -91,7 +94,7 @@ class="btn btn-primary rounded-full shadow-lg flex items-center gap-2 px-4 py-3 
 {
 "section": {{ $p.Section | jsonify }},
 "title": {{ $p.Title | jsonify }},
-"date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+"date": {{ with $p.Date }}{{ .Format "2006-01-02" | jsonify }}{{ else }}""{{ end }},
 "summary": {{ $p.Params.abstract | default $p.Params.summary | default $p.Summary | jsonify }},
 "content": {{ $p.Plain | truncate 2500 | jsonify }},
 "url": {{ $p.RelPermalink | jsonify }}
@@ -129,7 +132,7 @@ const currentPageTitle = document.title;
 const prompt = `You are an AI assistant on Dr. David Collins Owuor's academic website (https://github.io). The visitor is currently viewing the page "${currentPageTitle}". Answer concisely, accurately, and professionally using ONLY the following CV, publications, experience, training & conferences, grants & awards, reviews, volunteering, and project data:\n\n${contextData}\n\nVisitor question: ${question}`;
 
 try {
-const response = await fetch("{{ site.Params.gemini_worker_url }}", {
+const response = await fetch("{{ site.Params.gemini_worker_url | default "" }}", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
 body: JSON.stringify({ prompt }),
