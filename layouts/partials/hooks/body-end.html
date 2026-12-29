@@ -129,7 +129,7 @@ log.scrollTop = log.scrollHeight;
 
 const contextData = document.getElementById("global-academic-context").textContent;
 const currentPageTitle = document.title;
-const prompt = `You are an AI assistant on Dr. David Collins Owuor's academic website (https://github.io). The visitor is currently viewing the page "${currentPageTitle}". Answer concisely, accurately, and professionally using ONLY the following CV, publications, experience, training & conferences, grants & awards, reviews, volunteering, and project data:\n\n${contextData}\n\nVisitor question: ${question}`;
+const prompt = `You are an AI assistant on Dr. David Collins Owuor's academic website (https://dcollinsowuor.github.io). The visitor is currently viewing the page "${currentPageTitle}". Answer concisely, accurately, and professionally using ONLY the following CV, publications, experience, training & conferences, grants & awards, reviews, volunteering, and project data:\n\n${contextData}\n\nVisitor question: ${question}`;
 
 try {
 const response = await fetch("{{ site.Params.gemini_worker_url | default "" }}", {
