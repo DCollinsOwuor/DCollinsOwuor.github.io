@@ -1,0 +1,148 @@
+{{/* Global Floating Bottom-Right Gemini AI Assistant */}}
+{{ $author := index (where (where site.Pages "Section" "authors") "Params.superuser" true) 0 }}
+{{ $allPages := where site.RegularPages "Kind" "page" }}
+
+{{ $expBlocks := slice }}
+{{ range site.Pages }}
+{{ range .Params.sections }}
+{{ if eq .block "resume-experience" }}
+{{ $expBlocks = $expBlocks | append .content }}
+{{ end }}
+{{ end }}
+{{ end }}
+
+<!-- Floating Button & Popover Container -->
+<div id="gemini-floating-container" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+<!-- Chat Popover Window (Hidden by Default) -->
+<div
+id="gemini-floating-window"
+class="hidden mb-3 w-80 sm:w-96 rounded-2xl border border-base-300 bg-base-100 shadow-2xl overflow-hidden transition-all"
+>
+<!-- Header -->
+<div class="flex items-center justify-between bg-primary px-4 py-3 text-primary-content">
+<div class="flex items-center gap-2 font-semibold text-sm">
+<span>🧬</span>
+<span>Ask Dr. Owuor's AI</span>
+</div>
+<button
+type="button"
+onclick="toggleFloatingChat()"
+aria-label="Close AI chat"
+class="btn btn-ghost btn-xs text-primary-content hover:bg-primary-focus"
+>
+✕
+</button>
+</div>
+
+<!-- Chat Log -->
+<div id="floating-chat-log" class="h-72 overflow-y-auto space-y-3 bg-base-200 p-3 text-xs sm:text-sm">
+<div class="opacity-90">
+👋 Hi! Ask me about <strong>Dr. David Collins Owuor's</strong> research, publications, experience, grants, or volunteering from any page.
+</div>
+</div>
+
+<!-- Input Area -->
+<div class="flex gap-2 border-t border-base-300 bg-base-100 p-3">
+<input
+type="text"
+id="floating-gemini-input"
+placeholder="Ask a question..."
+class="input input-bordered input-sm flex-1 text-xs sm:text-sm"
+onkeydown="if(event.key==='Enter') sendFloatingChat()"
+/>
+<button
+type="button"
+onclick="sendFloatingChat()"
+class="btn btn-primary btn-sm font-semibold"
+>
+Ask
+</button>
+</div>
+</div>
+
+<!-- Floating Trigger Pill Button -->
+<button
+type="button"
+onclick="toggleFloatingChat()"
+aria-label="Open AI Research Assistant"
+class="btn btn-primary rounded-full shadow-lg flex items-center gap-2 px-4 py-3 text-sm font-semibold hover:scale-105 transition-transform"
+>
+<span class="text-base">🧬</span>
+<span>Ask AI</span>
+</button>
+</div>
+
+<!-- Site-wide JSON Context (reuses existing context if homepage block is present) -->
+<script id="global-academic-context" type="application/json">
+{
+"name": {{ $author.Title | default "David Collins Owuor, PhD" | jsonify }},
+"role": {{ $author.Params.role | jsonify }},
+"organizations": {{ $author.Params.organizations | jsonify }},
+"bio": {{ $author.Plain | jsonify }},
+"education": {{ $author.Params.education | default slice | jsonify }},
+"interests": {{ $author.Params.interests | default slice | jsonify }},
+"work": {{ $author.Params.work | default slice | jsonify }},
+"volunteering": {{ $author.Params.volunteering | default slice | jsonify }},
+"skills": {{ $author.Params.skills | default slice | jsonify }},
+"experience_and_volunteering_sections": {{ $expBlocks | jsonify }},
+"site_pages_and_sections": [
+{{ range $i, $p := $allPages }}
+{{ if $i }},{{ end }}
+{
+"section": {{ $p.Section | jsonify }},
+"title": {{ $p.Title | jsonify }},
+"date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+"summary": {{ $p.Params.abstract | default $p.Params.summary | default $p.Summary | jsonify }},
+"content": {{ $p.Plain | truncate 2500 | jsonify }},
+"url": {{ $p.RelPermalink | jsonify }}
+}
+{{ end }}
+]
+}
+</script>
+
+<script>
+function toggleFloatingChat() {
+const win = document.getElementById("gemini-floating-window");
+win.classList.toggle("hidden");
+if (!win.classList.contains("hidden")) {
+document.getElementById("floating-gemini-input").focus();
+}
+}
+
+async function sendFloatingChat() {
+const input = document.getElementById("floating-gemini-input");
+const log = document.getElementById("floating-chat-log");
+const question = input.value.trim();
+if (!question) return;
+
+const safeQuestion = question.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+log.innerHTML += `<div class="text-right"><span class="inline-block rounded-lg bg-primary text-primary-content px-3 py-1.5">${safeQuestion}</span></div>`;
+input.value = "";
+
+const loadingId = "float-load-" + Date.now();
+log.innerHTML += `<div id="${loadingId}" class="opacity-60 italic">Thinking...</div>`;
+log.scrollTop = log.scrollHeight;
+
+const contextData = document.getElementById("global-academic-context").textContent;
+const currentPageTitle = document.title;
+const prompt = `You are an AI assistant on Dr. David Collins Owuor's academic website (https://github.io). The visitor is currently viewing the page "${currentPageTitle}". Answer concisely, accurately, and professionally using ONLY the following CV, publications, experience, training & conferences, grants & awards, reviews, volunteering, and project data:\n\n${contextData}\n\nVisitor question: ${question}`;
+
+try {
+const response = await fetch("{{ site.Params.gemini_worker_url }}", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ prompt }),
+});
+
+const data = await response.json();
+const replyDiv = document.createElement("div");
+replyDiv.className = "whitespace-pre-wrap rounded-lg bg-base-100 p-2.5 border border-base-300";
+replyDiv.textContent = data.reply || data.error;
+document.getElementById(loadingId).replaceWith(replyDiv);
+} catch (err) {
+document.getElementById(loadingId).outerHTML = `<div class="text-error">Error connecting to Gemini.</div>`;
+}
+log.scrollTop = log.scrollHeight;
+}
+</script>
