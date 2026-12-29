@@ -1,0 +1,50 @@
+{{- /* Structured author profile */ -}}
+{{- $author := site.Data.authors.me -}}
+
+{{- /* Homepage HugoBlox sections */ -}}
+{{- $homepage := site.GetPage "/" -}}
+{{- $homepageSections := slice -}}
+{{- with $homepage -}}
+  {{- with .Params.sections -}}
+    {{- $homepageSections = . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Build searchable source documents */ -}}
+{{- $documents := slice -}}
+
+{{- $sources := slice
+  (dict "title" "Professional Experience" "file" "content/experience/_index.md")
+  (dict "title" "Experience Page Configuration" "file" "content/experience.md")
+  (dict "title" "Awards and Fellowships" "file" "content/awards/_index.md")
+  (dict "title" "Training and Conferences" "file" "content/training/_index.md")
+  (dict "title" "Rotary and Community Service" "file" "content/volunteering/_index.md")
+  (dict "title" "Publications Information" "file" "content/publication/_index.md")
+  (dict "title" "Research Projects" "file" "content/projects/_index.md")
+  (dict "title" "Research Profile and Homepage" "file" "content/_index.md")
+  (dict "title" "Professional Interests and Expertise" "file" "content/reviews/_index.md")
+-}}
+
+{{- range $sources -}}
+  {{- $source := . -}}
+  {{- $raw := readFile $source.file -}}
+
+  {{- $doc := dict
+    "title" $source.title
+    "file" $source.file
+    "content" (strings.TrimSpace $raw)
+  -}}
+
+  {{- $documents = $documents | append $doc -}}
+{{- end -}}
+
+{{- /* Final knowledge index */ -}}
+{{- $index := dict
+  "schema_version" "1.0"
+  "generated" now
+  "profile" $author
+  "homepage_sections" $homepageSections
+  "documents" $documents
+-}}
+
+{{- $index | jsonify -}}
