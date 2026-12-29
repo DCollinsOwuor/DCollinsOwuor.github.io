@@ -33,8 +33,8 @@
   display: flex;
   justify-content: space-between;
   padding: 14px;
-  background: #1769aa;
-  color: white;
+  background: #ffffff;
+  color: teal;
 }
 
 #gemini-chat-messages {
