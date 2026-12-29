@@ -1,0 +1,118 @@
+{{/* Custom Blox: Gemini AI Research & CV Assistant */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+{{ $author := index (where (where site.Pages "Section" "authors") "Params.superuser" true) 0 }}
+{{ $allPages := where site.RegularPages "Kind" "page" }}
+
+{{ $expBlocks := slice }}
+{{ range site.Pages }}
+{{ range .Params.sections }}
+{{ if eq .block "resume-experience" }}
+{{ $expBlocks = $expBlocks | append .content }}
+{{ end }}
+{{ end }}
+{{ end }}
+
+<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+{{ with $block.content.title }}
+<h2 class="mb-2 text-center text-3xl font-bold tracking-tight">
+{{ . | markdownify }}
+</h2>
+{{ end }}
+{{ with $block.content.subtitle }}
+<p class="mb-6 text-center opacity-80">
+{{ . | markdownify }}
+</p>
+{{ end }}
+
+<div class="rounded-2xl border border-base-300 bg-base-100 p-6 shadow-md">
+<div id="cv-chat-log" class="mb-4 max-h-80 overflow-y-auto space-y-3 rounded-xl bg-base-200 p-4 text-sm">
+<div class="opacity-90">
+🧬 Hi! Ask me anything about <strong>Dr. David Collins Owuor's</strong> genomic epidemiology research, publications, experience, grants &amp; awards, training, or volunteering.
+</div>
+</div>
+
+<div class="flex gap-2">
+<input
+type="text"
+id="cv-gemini-input"
+placeholder="{{ $block.content.placeholder | default "e.g., Summarize Dr. Owuor's work in poliovirus and influenza genomics..." }}"
+class="input input-bordered flex-1 text-sm"
+onkeydown="if(event.key==='Enter') sendCvChat()"
+/>
+<button
+type="button"
+onclick="sendCvChat()"
+class="btn btn-primary text-sm font-semibold"
+>
+Ask
+</button>
+</div>
+</div>
+</div>
+
+<script id="academic-context" type="application/json">
+{
+"name": {{ $author.Title | default "David Collins Owuor, PhD" | jsonify }},
+"role": {{ $author.Params.role | jsonify }},
+"organizations": {{ $author.Params.organizations | jsonify }},
+"bio": {{ $author.Plain | jsonify }},
+"education": {{ $author.Params.education | default slice | jsonify }},
+"interests": {{ $author.Params.interests | default slice | jsonify }},
+"work": {{ $author.Params.work | default slice | jsonify }},
+"volunteering": {{ $author.Params.volunteering | default slice | jsonify }},
+"skills": {{ $author.Params.skills | default slice | jsonify }},
+"experience_and_volunteering_sections": {{ $expBlocks | jsonify }},
+"site_pages_and_sections": [
+{{ range $i, $p := $allPages }}
+{{ if $i }},{{ end }}
+{
+"section": {{ $p.Section | jsonify }},
+"title": {{ $p.Title | jsonify }},
+"date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+"summary": {{ $p.Params.abstract | default $p.Params.summary | default $p.Summary | jsonify }},
+"content": {{ $p.Plain | truncate 2500 | jsonify }},
+"url": {{ $p.RelPermalink | jsonify }}
+}
+{{ end }}
+]
+}
+</script>
+
+<script>
+async function sendCvChat() {
+const input = document.getElementById("cv-gemini-input");
+const log = document.getElementById("cv-chat-log");
+const question = input.value.trim();
+if (!question) return;
+
+const safeQuestion = question.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+log.innerHTML += `<div class="text-right"><span class="inline-block rounded-lg bg-primary text-primary-content px-3 py-2">${safeQuestion}</span></div>`;
+input.value = "";
+
+const loadingId = "loading-" + Date.now();
+log.innerHTML += `<div id="${loadingId}" class="opacity-60 italic">Thinking...</div>`;
+log.scrollTop = log.scrollHeight;
+
+const contextData = document.getElementById("academic-context").textContent;
+const prompt = `You are an AI assistant on Dr. David Collins Owuor's academic website (https://github.io). Answer the visitor's question concisely, accurately, and professionally using ONLY the following CV, publications, experience, training & conferences, grants & awards, reviews, volunteering, and project data:\n\n${contextData}\n\nVisitor question: ${question}`;
+
+try {
+const response = await fetch("{{ site.Params.gemini_worker_url }}", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ prompt }),
+});
+
+const data = await response.json();
+const replyDiv = document.createElement("div");
+replyDiv.className = "whitespace-pre-wrap rounded-lg bg-base-100 p-3 border border-base-300";
+replyDiv.textContent = data.reply || data.error;
+document.getElementById(loadingId).replaceWith(replyDiv);
+} catch (err) {
+document.getElementById(loadingId).outerHTML = `<div class="text-error">Error connecting to Gemini.</div>`;
+}
+log.scrollTop = log.scrollHeight;
+}
+</script>

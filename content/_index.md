@@ -67,6 +67,14 @@ sections:
 
     design:
       columns: 1
+
+  # 4. Gemini AI
+  - block: gemini-chat
+    id: ask-ai
+    content:
+      title: 🧬 Ask My AI Research Assistant
+      subtitle: Query my genomic epidemiology research, publications, experience, grants, and volunteering
+      placeholder: Ask about poliovirus genomics, bioinformatics pipelines, or my CV...
    
 ---
 
