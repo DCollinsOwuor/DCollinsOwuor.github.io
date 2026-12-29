@@ -32,7 +32,7 @@ sections:
   - block: collection
     id: papers
     content:
-      title: "Recent Publications"
+      title: "📚 Recent Publications"
       text: |
         [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--7830--5475-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-7830-5475)
 
@@ -40,7 +40,7 @@ sections:
              alt="ORCID"
              style="width:100%; max-width:800px; height:auto; display:block; margin:20px auto; border-radius:12px;">
 
-        [👉 Explore my ORCID profile](https://orcid.org/0000-0002-7830-5475)
+        [👉 Explore my ORCID](https://orcid.org/0000-0002-7830-5475)
       filters:
         folders:
           - publication
@@ -72,9 +72,9 @@ sections:
   - block: gemini-chat
     id: ask-ai
     content:
-      title: 🧬 Ask My AI Research Assistant
-      subtitle: Query my genomic epidemiology research, publications, experience, grants, and volunteering
-      placeholder: Ask about poliovirus genomics, bioinformatics pipelines, or my CV...
+      title: "🔬 Ask My AI Research Assistant"
+      subtitle: Query my research, publications, experience, grants, and volunteering
+      placeholder: Ask about research, publications, experience, grants, and volunteering...
    
 ---
 
