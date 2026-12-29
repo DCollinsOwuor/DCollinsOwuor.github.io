@@ -11,11 +11,11 @@ STRengthening Infectious Disease Detection Systems (STRIDES) consultancies
 
 📅 October 2026 – Present
 
-📝 Oct – Nov 2026: Designing and administration of assessment tools for key informant interviews and facility assessments e.g. Kenya Counties Environmental Surveillance Direct Detection Assessment https://forms.gle/dzsNv4P4GNXGDsfMA
+📝 Oct – Nov 2026: Designing and administration of assessment tools for key informant interviews and facility assessments e.g. Kenya Counties Environmental Surveillance Direct Detection Assessment tool https://forms.gle/dzsNv4P4GNXGDsfMA
 
 📊 Nov – Dec 2026: Data analyses and recommendations for Kenya Environmental Surveillance Direct Detection Feasibility Assessment tool 
 
-📋 Jan 2027: Site visits to validate assessment findings at representative Environmental Surveillance sites in Kenyan counties7 
+📋 Jan 2027: Site visits to validate assessment findings at representative Environmental Surveillance sites in Kenyan counties 
 
 ### 🧬 Global Pathogen Analysis Platform
 Technical Lead – Tier 1 Partner, Kenya Medical Research Institute
